@@ -1,28 +1,33 @@
 const API_URL = import.meta.env.VITE_API_URL ?? "http://localhost:5126";
 
 export async function apiRequest(path, options = {}) {
+  const token = localStorage.getItem("token");
+
   const response = await fetch(`${API_URL}${path}`, {
     ...options,
     headers: {
       "Content-Type": "application/json",
+      ...(token && { Authorization: `Bearer ${token}` }),
       ...options.headers,
     },
   });
 
   if (!response.ok) {
-    const message = await response.text();
-    throw new Error(message || `Gabim ${response.status}`);
+    let message = `Gabim ${response.status}`;
+    try {
+      const data = await response.json();
+      if (data?.message) message = data.message;
+      else if (data?.errors) message = Object.values(data.errors).flat().join(" ");
+    } catch {
+      // përgjigje pa trup, p.sh. 401
+    }
+    const error = new Error(message);
+    error.status = response.status;
+    throw error;
   }
 
   if (response.status === 204) return null;
   return response.json();
 }
-
-//I dërgon një kërkesë backend-it dhe ta kthen përgjigjen.
-//Është saktë ajo që bën butoni Execute në Swagger,
-//por nga kodi i React-it.
-
-//Ndërton adresën e plotë: http://localhost:5126 + p.sh. /api/products.
-//E dërgon kërkesën me fetch, dhe i thotë serverit "po flas me JSON".
-//E kontrollon përgjigjen: nëse kodi s'është 200–299, p.sh. 404 ose 400, hedh gabim.
-//Ta kthen të dhënat: e kthen JSON-in në objekt JavaScript. Nëse është 204, kthen null.
+// Token-i: nëse përdoruesi është i kyçur, client.js e shton vetë Authorization: Bearer ... në çdo kërkesë. 
+// Kjo zëvendëson butonin Authorize të Swagger-it.

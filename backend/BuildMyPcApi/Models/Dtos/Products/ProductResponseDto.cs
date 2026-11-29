@@ -18,7 +18,16 @@ public class ProductResponseDto
 
     public string? ImageUrl { get; set; }
 
+    public string? Socket { get; set; }
+    public string? MemoryType { get; set; }
+    public int? MemorySlots { get; set; }
+    public int? Wattage { get; set; }
+    public string? FormFactor { get; set; }
+    public int? LengthMm { get; set; }
+    public int? HeightMm { get; set; }
+    
     public bool IsActive { get; set; }
 
     public DateTime CreatedAt { get; set; }
+
 }

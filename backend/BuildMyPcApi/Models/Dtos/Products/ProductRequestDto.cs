@@ -26,5 +26,26 @@ public class ProductRequestDto
     [Url]
     public string? ImageUrl { get; set; }
 
+    [StringLength(100)]
+    public string? Socket { get; set; }
+
+    [StringLength(10)]
+    public string? MemoryType { get; set; }
+
+    [Range(1, 16)]
+    public int? MemorySlots { get; set; }
+
+    [Range(1, 3000)]
+    public int? Wattage { get; set; }
+
+    [StringLength(10)]
+    public string? FormFactor { get; set; }
+
+    [Range(1, 1000)]
+    public int? LengthMm { get; set; }
+
+    [Range(1, 1000)]
+    public int? HeightMm { get; set; }
+
     public bool IsActive { get; set; } = true;
 }

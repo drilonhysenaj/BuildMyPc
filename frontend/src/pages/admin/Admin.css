@@ -133,3 +133,15 @@
   gap: 8px;
   justify-content: flex-end;
 }
+
+.admin-form h3 {
+  margin: 4px 0 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #9aa3b2;
+}
+
+.admin-muted {
+  color: #9aa3b2;
+  font-size: 0.85rem;
+}

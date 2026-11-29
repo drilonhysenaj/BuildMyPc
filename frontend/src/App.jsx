@@ -1,8 +1,10 @@
 import { Routes, Route, Navigate } from "react-router-dom";
 import Navbar from "./components/Navbar";
+import AdminRoute from "./components/AdminRoute";
 import Products from "./pages/products/Products";
 import Login from "./pages/auth/Login";
 import Register from "./pages/auth/Register";
+import AdminProducts from "./pages/admin/AdminProducts";
 
 export default function App() {
   return (
@@ -13,6 +15,14 @@ export default function App() {
           <Route path="/" element={<Products />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
+          <Route
+            path="/admin"
+            element={
+              <AdminRoute>
+                <AdminProducts />
+              </AdminRoute>
+            }
+          />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>

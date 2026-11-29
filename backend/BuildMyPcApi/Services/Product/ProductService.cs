@@ -41,6 +41,13 @@ public class ProductService : IProductService
             Price = dto.Price,
             Stock = dto.Stock,
             ImageUrl = dto.ImageUrl,
+           Socket = dto.Socket?.Trim(),
+            MemoryType = dto.MemoryType?.Trim(),
+            MemorySlots = dto.MemorySlots,
+            Wattage = dto.Wattage,
+            FormFactor = dto.FormFactor?.Trim(),
+            LengthMm = dto.LengthMm,
+            HeightMm = dto.HeightMm,
             IsActive = dto.IsActive
         };
 

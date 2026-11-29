@@ -10,6 +10,7 @@ const CATEGORY_LABELS = [
   "Disk",
   "Furnizues rryme",
   "Kasë",
+  "Ftohës CPU",
 ];
 
 export default function Products() {

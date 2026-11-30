@@ -18,7 +18,9 @@ export default function Navbar() {
       <nav className="navbar-links">
         <NavLink to="/" end>Produktet</NavLink>
         <NavLink to="/builder">Ndërto PC</NavLink>
-        {isAdmin && <NavLink to="/admin">Admin</NavLink>}
+        {user && <NavLink to="/orders">Porositë e mia</NavLink>}
+        {isAdmin && <NavLink to="/admin" end>Admin</NavLink>}
+        {isAdmin && <NavLink to="/admin/orders">Të gjitha porositë</NavLink>}
 
         {user ? (
           <>

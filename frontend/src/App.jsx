@@ -5,6 +5,7 @@ import Products from "./pages/products/Products";
 import Login from "./pages/auth/Login";
 import Register from "./pages/auth/Register";
 import AdminProducts from "./pages/admin/AdminProducts";
+import Builder from "./pages/builder/Builder";
 
 export default function App() {
   return (
@@ -13,6 +14,7 @@ export default function App() {
       <main>
         <Routes>
           <Route path="/" element={<Products />} />
+          <Route path="/builder" element={<Builder />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
           <Route

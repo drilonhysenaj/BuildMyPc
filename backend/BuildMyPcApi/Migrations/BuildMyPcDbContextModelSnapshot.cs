@@ -140,6 +140,11 @@ namespace BuildMyPcApi.Migrations
                         .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
 
+                    b.Property<byte[]>("RowVersion")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
                     b.Property<string>("Socket")
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");

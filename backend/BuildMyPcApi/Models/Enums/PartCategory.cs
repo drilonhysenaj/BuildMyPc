@@ -1,17 +1,13 @@
 namespace BuildMyPcApi.Models.Enums;
 
-public enum UserRole
-{
-    User,
-    Admin
-}
 public enum PartCategory
 {
-    Procesor,
+    Cpu,
     Motherboard,
     Ram,
-    Kartele_Grafike,
-    Disk,
-    Furnizues_Rryme,
-    Kase
+    Gpu,
+    Storage,
+    PowerSupply,
+    Case,
+    Cooler
 }

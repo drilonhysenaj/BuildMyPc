@@ -17,6 +17,7 @@ export default function Navbar() {
 
       <nav className="navbar-links">
         <NavLink to="/" end>Produktet</NavLink>
+        <NavLink to="/builder">Ndërto PC</NavLink>
         {isAdmin && <NavLink to="/admin">Admin</NavLink>}
 
         {user ? (

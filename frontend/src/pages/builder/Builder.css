@@ -1,0 +1,173 @@
+.builder-page {
+  max-width: 1150px;
+  margin: 0 auto;
+  padding: 32px 16px;
+}
+
+.builder-page h1 {
+  margin: 0 0 20px;
+  color: #e6e9ef;
+}
+
+.builder-error {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: rgba(255, 107, 107, 0.12);
+  color: #ff6b6b;
+}
+
+.builder-layout {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 24px;
+  align-items: start;
+}
+
+.builder-slots {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.builder-slot {
+  padding: 14px 16px;
+  background: #161b22;
+  border: 1px solid #2a313c;
+  border-radius: 10px;
+}
+
+.builder-slot label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #9aa3b2;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.builder-slot select {
+  padding: 10px 12px;
+  border: 1px solid #2a313c;
+  border-radius: 8px;
+  background: #0d1117;
+  color: #e6e9ef;
+  font: inherit;
+  font-weight: 400;
+}
+
+.builder-slot select:focus {
+  outline: none;
+  border-color: #4f8cff;
+}
+
+.builder-specs {
+  margin-top: 8px;
+  color: #9aa3b2;
+  font-size: 0.85rem;
+}
+
+.builder-reset {
+  align-self: flex-start;
+  padding: 9px 16px;
+  border: none;
+  border-radius: 8px;
+  background: #2a313c;
+  color: #e6e9ef;
+  font: inherit;
+  cursor: pointer;
+}
+
+.builder-summary {
+  position: sticky;
+  top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+  background: #161b22;
+  border: 1px solid #2a313c;
+  border-radius: 12px;
+}
+
+.builder-summary h2 {
+  margin: 0;
+  font-size: 1.1rem;
+  color: #e6e9ef;
+}
+
+.builder-total,
+.builder-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  color: #9aa3b2;
+}
+
+.builder-total strong {
+  font-size: 1.6rem;
+  color: #e6e9ef;
+}
+
+.builder-row strong {
+  color: #e6e9ef;
+}
+
+.builder-status {
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.builder-status.ok {
+  background: rgba(63, 185, 80, 0.15);
+  color: #3fb950;
+}
+
+.builder-status.bad {
+  background: rgba(255, 107, 107, 0.15);
+  color: #ff6b6b;
+}
+
+.builder-issues {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.builder-issues li {
+  padding: 8px 10px;
+  border-radius: 6px;
+  font-size: 0.88rem;
+  line-height: 1.4;
+}
+
+.builder-issues li.error {
+  background: rgba(255, 107, 107, 0.1);
+  border-left: 3px solid #ff6b6b;
+  color: #ffb3b3;
+}
+
+.builder-issues li.warning {
+  background: rgba(210, 153, 34, 0.12);
+  border-left: 3px solid #d29922;
+  color: #e3b341;
+}
+
+.builder-ready {
+  margin: 0;
+  color: #3fb950;
+  font-weight: 600;
+}
+
+@media (max-width: 860px) {
+  .builder-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .builder-summary {
+    position: static;
+  }
+}

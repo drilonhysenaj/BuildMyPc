@@ -2,6 +2,9 @@ import { useEffect, useMemo, useState } from "react";
 import { getProducts } from "../../api/products";
 import { checkBuild } from "../../api/builds";
 import "./Builder.css";
+import { Link, useNavigate } from "react-router-dom";
+import { useAuth } from "../../context/AuthContext";
+import { createOrder } from "../../api/orders";
 
 const SLOTS = [
   { key: "cpuId", category: 0, label: "Procesor (CPU)" },
@@ -35,6 +38,23 @@ export default function Builder() {
   const [build, setBuild] = useState(EMPTY_BUILD);
   const [result, setResult] = useState(null);
   const [error, setError] = useState("");
+    const { user } = useAuth();
+  const navigate = useNavigate();
+  const [ordering, setOrdering] = useState(false);
+  const [orderError, setOrderError] = useState("");
+
+  async function handleOrder() {
+    setOrderError("");
+    setOrdering(true);
+    try {
+      await createOrder(build);
+      navigate("/orders");
+    } catch (err) {
+      setOrderError(err.message);
+    } finally {
+      setOrdering(false);
+    }
+  }
 
   // 1. Merr produktet një herë, kur hapet faqja
   useEffect(() => {
@@ -137,9 +157,23 @@ export default function Builder() {
                 </ul>
               )}
 
-              {result.isCompatible && result.isComplete && (
-                <p className="builder-ready">Konfigurimi është gati për porosi.</p>
+                            {result.isCompatible && result.isComplete && (
+                <>
+                  <p className="builder-ready">Konfigurimi është gati për porosi.</p>
+                  {user ? (
+                    <button className="builder-order" onClick={handleOrder} disabled={ordering}>
+                      {ordering ? "Duke porositur..." : "Porosit"}
+                    </button>
+                  ) : (
+                    <p className="builder-hint">
+                      <Link to="/login">Kyçu</Link> për të porositur.
+                    </p>
+                  )}
+                </>
               )}
+
+              {orderError && <p className="builder-error">{orderError}</p>}
+
             </>
           )}
         </aside>

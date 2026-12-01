@@ -22,8 +22,8 @@ public class ProductRequestDto
     [Range(0, 100000)]
     public int Stock { get; set; }
 
-    [StringLength(500)]
-    [Url]
+        [StringLength(500)]
+    [RegularExpression(@"^(https?://|/).+", ErrorMessage = "Fotoja duhet të fillojë me / ose me http.")]
     public string? ImageUrl { get; set; }
 
     [StringLength(100)]

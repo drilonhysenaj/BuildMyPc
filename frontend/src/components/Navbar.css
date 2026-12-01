@@ -7,7 +7,7 @@
 }
 
 .navbar-inner {
-  max-width: 1200px;
+  max-width: 1360px;
   margin: 0 auto;
   padding: 12px 24px;
   display: flex;
@@ -96,15 +96,8 @@
 
 @media (max-width: 760px) {
   .navbar-inner {
-    .navbar-inner {
-  max-width: 1360px;
-  margin: 0 auto;
-  padding: 12px 24px;
-  display: flex;
-  align-items: center;
-  gap: 28px;
-  flex-wrap: wrap;
-}
+    gap: 12px;
+    padding: 10px 16px;
   }
 
   .navbar-account {

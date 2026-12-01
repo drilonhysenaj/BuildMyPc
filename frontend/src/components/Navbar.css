@@ -1,64 +1,108 @@
 .navbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+}
+
+.navbar-inner {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 12px 24px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
+  gap: 28px;
   flex-wrap: wrap;
-  padding: 14px 24px;
-  background: #161b22;
-  border-bottom: 1px solid #2a313c;
 }
 
 .navbar-logo {
-  font-size: 1.3rem;
-  font-weight: 700;
-  color: #e6e9ef;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
   text-decoration: none;
+  font-stretch: 125%;
+  font-weight: 800;
+  font-size: 1.15rem;
+}
+
+.navbar-mark {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--r-sm);
+  background: var(--pcb);
+  color: #fff;
 }
 
 .navbar-links {
   display: flex;
-  align-items: center;
-  gap: 18px;
+  gap: 4px;
   flex-wrap: wrap;
 }
 
 .navbar-links a {
-  color: #9aa3b2;
+  padding: 7px 12px;
+  border-radius: var(--r-sm);
+  color: var(--graphite);
   text-decoration: none;
+  font-weight: 550;
 }
 
-.navbar-links a:hover,
+.navbar-links a:hover {
+  color: var(--ink);
+  background: var(--panel-2);
+}
+
 .navbar-links a.active {
-  color: #e6e9ef;
+  color: var(--pcb-text);
+  background: var(--pcb-soft);
+}
+
+.navbar-account {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
 .navbar-user {
-  color: #e6e9ef;
   display: flex;
   align-items: center;
   gap: 8px;
+  font-weight: 600;
 }
 
-.navbar-badge {
-  font-size: 0.75rem;
+.navbar-role {
   padding: 2px 8px;
   border-radius: 999px;
-  background: #4f8cff;
-  color: white;
+  background: var(--ink);
+  color: var(--panel);
+  font-size: 0.75rem;
+  font-weight: 600;
 }
 
-.navbar-button,
-.navbar-links a.navbar-button {
-  padding: 7px 14px;
-  border: none;
-  border-radius: 8px;
-  background: #4f8cff;
-  color: white;
-  font: inherit;
-  cursor: pointer;
+.navbar-plain {
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 600;
 }
 
-.navbar-button:hover {
-  background: #3b76e6;
+.navbar-btn {
+  padding: 8px 14px;
+}
+
+@media (max-width: 760px) {
+  .navbar-inner {
+    gap: 12px;
+    padding: 10px 16px;
+  }
+
+  .navbar-account {
+    margin-left: 0;
+    width: 100%;
+    justify-content: space-between;
+  }
 }

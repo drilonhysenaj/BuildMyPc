@@ -86,19 +86,26 @@ public class ProductService : IProductService
         return true;
     }
 
-    private static ProductResponseDto ToResponseDto(ProductEntity product)
+        private static ProductResponseDto ToResponseDto(ProductEntity p)
     {
         return new ProductResponseDto
         {
-            Id = product.Id,
-            Name = product.Name,
-            Brand = product.Brand,
-            Category = product.Category,
-            Price = product.Price,
-            Stock = product.Stock,
-            ImageUrl = product.ImageUrl,
-            IsActive = product.IsActive,
-            CreatedAt = product.CreatedAt
+            Id = p.Id,
+            Name = p.Name,
+            Brand = p.Brand,
+            Category = p.Category,
+            Price = p.Price,
+            Stock = p.Stock,
+            ImageUrl = p.ImageUrl,
+            Socket = p.Socket,
+            MemoryType = p.MemoryType,
+            MemorySlots = p.MemorySlots,
+            Wattage = p.Wattage,
+            FormFactor = p.FormFactor,
+            LengthMm = p.LengthMm,
+            HeightMm = p.HeightMm,
+            IsActive = p.IsActive,
+            CreatedAt = p.CreatedAt
         };
     }
 }

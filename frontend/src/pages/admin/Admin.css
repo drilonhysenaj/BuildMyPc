@@ -1,15 +1,14 @@
 .admin-page {
-  max-width: 1100px;
+  max-width: 1360px;
   margin: 0 auto;
-  padding: 32px 16px;
+  padding: 40px 24px 80px;
   display: flex;
   flex-direction: column;
   gap: 24px;
 }
 
 .admin-page h1 {
-  margin: 0;
-  color: #e6e9ef;
+  font-size: clamp(1.9rem, 4vw, 2.6rem);
 }
 
 .admin-form {
@@ -17,15 +16,21 @@
   flex-direction: column;
   gap: 16px;
   padding: 24px;
-  background: #161b22;
-  border: 1px solid #2a313c;
-  border-radius: 12px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
 }
 
 .admin-form h2 {
-  margin: 0;
-  font-size: 1.2rem;
-  color: #e6e9ef;
+  font-size: 1.25rem;
+}
+
+.admin-form h3 {
+  margin-top: 4px;
+  font-stretch: 100%;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--graphite);
 }
 
 .admin-grid {
@@ -38,24 +43,9 @@
   display: flex;
   flex-direction: column;
   gap: 6px;
-  color: #9aa3b2;
+  color: var(--graphite);
   font-size: 0.9rem;
-}
-
-.admin-grid input,
-.admin-grid select {
-  padding: 10px 12px;
-  border: 1px solid #2a313c;
-  border-radius: 8px;
-  background: #0d1117;
-  color: #e6e9ef;
-  font: inherit;
-}
-
-.admin-grid input:focus,
-.admin-grid select:focus {
-  outline: none;
-  border-color: #4f8cff;
+  font-weight: 550;
 }
 
 .admin-actions {
@@ -65,12 +55,16 @@
 
 .admin-page button {
   padding: 9px 16px;
-  border: none;
-  border-radius: 8px;
-  background: #4f8cff;
-  color: white;
-  font: inherit;
+  border: 1px solid transparent;
+  border-radius: var(--r-sm);
+  background: var(--pcb);
+  color: #fff;
+  font-weight: 650;
   cursor: pointer;
+}
+
+.admin-page button:hover:not(:disabled) {
+  background: var(--pcb-dark);
 }
 
 .admin-page button:disabled {
@@ -79,53 +73,67 @@
 }
 
 .admin-page button.secondary {
-  background: #2a313c;
-  color: #e6e9ef;
+  background: transparent;
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+.admin-page button.secondary:hover {
+  background: var(--panel-2);
 }
 
 .admin-page button.danger {
-  background: rgba(255, 107, 107, 0.15);
-  color: #ff6b6b;
+  background: transparent;
+  border-color: var(--fault-soft);
+  color: var(--fault);
+}
+
+.admin-page button.danger:hover {
+  background: var(--fault-soft);
 }
 
 .admin-error {
   margin: 0;
   padding: 10px 12px;
-  border-radius: 8px;
-  background: rgba(255, 107, 107, 0.12);
-  color: #ff6b6b;
-  font-size: 0.9rem;
+  border-radius: var(--r-sm);
+  background: var(--fault-soft);
+  color: var(--fault);
+  font-size: 0.92rem;
 }
 
 .admin-table-wrap {
   overflow-x: auto;
-  background: #161b22;
-  border: 1px solid #2a313c;
-  border-radius: 12px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
 }
 
 .admin-table {
   width: 100%;
   border-collapse: collapse;
-  color: #e6e9ef;
 }
 
 .admin-table th,
 .admin-table td {
   padding: 12px 14px;
   text-align: left;
-  border-bottom: 1px solid #2a313c;
+  border-bottom: 1px solid var(--line);
   white-space: nowrap;
 }
 
 .admin-table th {
-  color: #9aa3b2;
-  font-weight: 500;
+  background: var(--panel-2);
+  color: var(--graphite);
+  font-weight: 600;
   font-size: 0.85rem;
 }
 
 .admin-table tbody tr:last-child td {
   border-bottom: none;
+}
+
+.admin-table tbody tr:hover td {
+  background: var(--panel-2);
 }
 
 .admin-row-actions {
@@ -134,14 +142,7 @@
   justify-content: flex-end;
 }
 
-.admin-form h3 {
-  margin: 4px 0 0;
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: #9aa3b2;
-}
-
 .admin-muted {
-  color: #9aa3b2;
+  color: var(--graphite);
   font-size: 0.85rem;
 }

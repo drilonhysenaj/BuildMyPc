@@ -225,7 +225,7 @@ export default function AdminProducts() {
 
           <label>
             URL e fotos (opsionale)
-            <input name="imageUrl" type="url" value={form.imageUrl} onChange={handleChange} />
+            <input name="imageUrl" type="text" placeholder="/products/emri.png" value={form.imageUrl} onChange={handleChange} />
           </label>
         </div>
 

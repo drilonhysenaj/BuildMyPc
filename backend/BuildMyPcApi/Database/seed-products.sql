@@ -53,3 +53,29 @@ SELECT Id, Name, Category, Socket, MemoryType, MemorySlots, Wattage, FormFactor,
 FROM Products
 WHERE IsActive = 1
 ORDER BY Category, Name;
+-- 4. Fotot e produkteve (skedarët janë te frontend/public/products)
+UPDATE Products SET ImageUrl = '/products/ryzen-5-7600.png'               WHERE Name = 'Ryzen 5 7600';
+UPDATE Products SET ImageUrl = '/products/ryzen-7-7800x3d.png'            WHERE Name = 'AMD Ryzen 7 7800X3D';
+UPDATE Products SET ImageUrl = '/products/core-i5-14600k.png'             WHERE Name = 'Intel Core i5-14600K';
+UPDATE Products SET ImageUrl = '/products/core-i9-14900k.png'             WHERE Name = 'Intel Core i9-14900K';
+UPDATE Products SET ImageUrl = '/products/asus-tuf-b650-plus.png'         WHERE Name = 'ASUS TUF Gaming B650-Plus';
+UPDATE Products SET ImageUrl = '/products/msi-pro-b760m-a.png'            WHERE Name = 'MSI PRO B760M-A DDR4';
+UPDATE Products SET ImageUrl = '/products/gigabyte-b650i-aorus-ultra.png' WHERE Name = 'Gigabyte B650I Aorus Ultra';
+UPDATE Products SET ImageUrl = '/products/asus-prime-z790-p.png'          WHERE Name = 'ASUS Prime Z790-P';
+UPDATE Products SET ImageUrl = '/products/corsair-vengeance-ddr5.png'     WHERE Name = 'Corsair Vengeance 32GB DDR5';
+UPDATE Products SET ImageUrl = '/products/kingston-fury-beast-ddr4.png'   WHERE Name = 'Kingston Fury Beast 16GB DDR4';
+UPDATE Products SET ImageUrl = '/products/gskill-trident-z5.png'          WHERE Name = 'G.Skill Trident Z5 64GB DDR5';
+UPDATE Products SET ImageUrl = '/products/rtx-4070.png'                   WHERE Name = 'GeForce RTX 4070';
+UPDATE Products SET ImageUrl = '/products/rtx-5060.png'                   WHERE Name = 'GeForce RTX 5060';
+UPDATE Products SET ImageUrl = '/products/rx-7800-xt.png'                 WHERE Name = 'AMD Radeon RX 7800 XT';
+UPDATE Products SET ImageUrl = '/products/rtx-4090.png'                   WHERE Name = 'GeForce RTX 4090';
+UPDATE Products SET ImageUrl = '/products/samsung-990-pro.png'            WHERE Name = 'Samsung 990 Pro 1TB';
+UPDATE Products SET ImageUrl = '/products/crucial-mx500.png'              WHERE Name = 'Crucial MX500 1TB';
+UPDATE Products SET ImageUrl = '/products/corsair-rm850x.png'             WHERE Name = 'Corsair RM850x';
+UPDATE Products SET ImageUrl = '/products/seasonic-focus-gx-650.png'      WHERE Name = 'Seasonic Focus GX-650';
+UPDATE Products SET ImageUrl = '/products/bequiet-system-power-10.png'    WHERE Name = 'be quiet! System Power 10 450W';
+UPDATE Products SET ImageUrl = '/products/fractal-north.png'              WHERE Name = 'Fractal Design North';
+UPDATE Products SET ImageUrl = '/products/nzxt-h5-flow.png'               WHERE Name = 'NZXT H5 Flow';
+UPDATE Products SET ImageUrl = '/products/coolermaster-nr200.png'         WHERE Name = 'Cooler Master NR200';
+UPDATE Products SET ImageUrl = '/products/arctic-freezer-36.png'          WHERE Name = 'Arctic Freezer 36';
+UPDATE Products SET ImageUrl = '/products/noctua-nh-l9a-am5.png'          WHERE Name = 'Noctua NH-L9a-AM5';

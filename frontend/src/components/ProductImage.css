@@ -1,0 +1,31 @@
+.product-image {
+  display: grid;
+  place-items: center;
+  background: var(--panel-2);
+  border-radius: var(--r-md);
+  color: var(--graphite);
+  overflow: hidden;
+}
+
+.product-image img {
+  width: 78%;
+  height: 78%;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 10px rgba(28, 33, 39, 0.18));
+}
+
+.product-image-sm {
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+}
+
+.product-image-md {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+}
+
+.product-image-lg {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+}

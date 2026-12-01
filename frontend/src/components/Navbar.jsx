@@ -1,5 +1,6 @@
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import CategoryIcon from "./CategoryIcon";
 import "./Navbar.css";
 
 export default function Navbar() {
@@ -13,30 +14,43 @@ export default function Navbar() {
 
   return (
     <header className="navbar">
-      <Link to="/" className="navbar-logo">BuildMyPC</Link>
+      <div className="navbar-inner">
+        <Link to="/" className="navbar-logo">
+          <span className="navbar-mark">
+            <CategoryIcon category={0} size={22} />
+          </span>
+          BuildMyPC
+        </Link>
 
-      <nav className="navbar-links">
-        <NavLink to="/" end>Produktet</NavLink>
-        <NavLink to="/builder">Ndërto PC</NavLink>
-        {user && <NavLink to="/orders">Porositë e mia</NavLink>}
-        {isAdmin && <NavLink to="/admin" end>Admin</NavLink>}
-        {isAdmin && <NavLink to="/admin/orders">Të gjitha porositë</NavLink>}
+        <nav className="navbar-links" aria-label="Navigimi kryesor">
+          <NavLink to="/" end>Produktet</NavLink>
+          <NavLink to="/builder">Ndërto PC</NavLink>
+          {user && <NavLink to="/orders">Porositë e mia</NavLink>}
+          {isAdmin && <NavLink to="/admin" end>Menaxho produktet</NavLink>}
+          {isAdmin && <NavLink to="/admin/orders">Të gjitha porositë</NavLink>}
+        </nav>
 
-        {user ? (
-          <>
-            <span className="navbar-user">
-              Përshëndetje, {user.fullName}
-              {isAdmin && <span className="navbar-badge">Admin</span>}
-            </span>
-            <button className="navbar-button" onClick={handleLogout}>Dil</button>
-          </>
-        ) : (
-          <>
-            <NavLink to="/login">Kyçu</NavLink>
-            <NavLink to="/register" className="navbar-button">Regjistrohu</NavLink>
-          </>
-        )}
-      </nav>
+        <div className="navbar-account">
+          {user ? (
+            <>
+              <span className="navbar-user">
+                {user.fullName}
+                {isAdmin && <span className="navbar-role">Admin</span>}
+              </span>
+              <button className="btn btn-quiet navbar-btn" onClick={handleLogout}>
+                Dil
+              </button>
+            </>
+          ) : (
+            <>
+              <NavLink to="/login" className="navbar-plain">Kyçu</NavLink>
+              <Link to="/register" className="btn btn-primary navbar-btn">
+                Krijo llogari
+              </Link>
+            </>
+          )}
+        </div>
+      </div>
     </header>
   );
 }

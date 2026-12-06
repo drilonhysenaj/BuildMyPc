@@ -7,6 +7,9 @@ on:
   push:
     branches:
       - 'main'
+    paths:
+      - 'backend/**'
+      - '.github/workflows/main_buildmypc-api-drilon.yml'
   workflow_dispatch:
 
 jobs:
@@ -14,6 +17,10 @@ jobs:
     runs-on: windows-latest
     permissions:
       contents: read #This is required for actions/checkout
+
+    defaults:
+      run:
+        working-directory: backend/BuildMyPcApi
 
     steps:
       - uses: actions/checkout@v4

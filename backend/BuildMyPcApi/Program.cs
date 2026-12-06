@@ -88,11 +88,15 @@ builder.Services
 builder.Services.AddAuthorization();
 
 // ===== CORS =====
+var allowedOrigins = builder.Configuration
+    .GetSection("Cors:AllowedOrigins")
+    .Get<string[]>() ?? ["http://localhost:5173"];
+
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowFrontend", policy =>
     {
-        policy.WithOrigins("http://localhost:5173")
+        policy.WithOrigins(allowedOrigins)
               .AllowAnyMethod()
               .AllowAnyHeader();
     });
@@ -109,7 +113,11 @@ builder.Services.AddScoped<IOrderService, OrderService>();
 // ===== Database =====
 var connectionString = builder.Configuration.GetConnectionString("BuildMyPcApiDatabase");
 builder.Services.AddDbContext<BuildMyPcDbContext>(options =>
-    options.UseSqlServer(connectionString));
+    options.UseSqlServer(connectionString, sql =>
+        sql.EnableRetryOnFailure(
+            maxRetryCount: 5,
+            maxRetryDelay: TimeSpan.FromSeconds(10),
+            errorNumbersToAdd: null)));
 
 var app = builder.Build();
 

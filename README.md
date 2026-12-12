@@ -5,6 +5,9 @@ socket, memory type, size and power compatibility on every change, totals the pr
 and lets a signed-in user order the build. Admins manage the catalogue, stock and
 orders from the web UI.
 
+**Live demo:** https://kind-rock-081e8e10f.5.azurestaticapps.net
+(free Azure tier, so the first load after a pause can take up to a minute)
+
 ![Home page](docs/screenshots/home.png)
 
 ## Screenshots
@@ -26,6 +29,7 @@ orders from the web UI.
 **Customers**
 - Browse the catalogue with category filters, specs and stock status
 - Build a PC slot by slot; compatibility, total price and estimated wattage update live
+- Each option is marked *fits*, *fits with a warning* or *doesn't fit* (with the reason) against the parts already chosen
 - Register, sign in (JWT), place an order and follow its status
 
 **Admins**
@@ -168,10 +172,8 @@ User Secrets or in `.env`, and never in the repository.
 
 ## Roadmap
 
-- Deploy to Azure (Azure SQL, App Service, Static Web Apps with GitHub Actions)
 - Refresh tokens
 - Unit tests for `CompatibilityService`
-- Mark incompatible options in the builder before they are selected
 
 ## Credits
 

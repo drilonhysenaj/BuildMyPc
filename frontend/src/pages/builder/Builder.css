@@ -380,3 +380,62 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* ===== Përputhshmëria e çdo produkti te lista ===== */
+.pick-fit {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 6px 0 4px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.pick-fit::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.pick-fit.ok {
+  color: var(--pcb-text);
+  background: var(--pcb-soft);
+}
+
+.pick-fit.warn {
+  color: var(--amber);
+  background: var(--amber-soft);
+}
+
+.pick-fit.bad {
+  color: var(--fault);
+  background: var(--fault-soft);
+}
+
+.pick-card.fit-bad:not(.selected) {
+  border-color: rgba(240, 128, 109, 0.35);
+}
+
+.pick-card.fit-bad:not(.selected) .product-image {
+  opacity: 0.6;
+}
+
+.pick-fit-reason {
+  margin: 2px 0 6px;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.pick-fit-reason.warn {
+  color: var(--amber);
+}
+
+.pick-fit-reason.bad {
+  color: var(--fault);
+}

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { getProducts } from "../../api/products";
-import { checkBuild } from "../../api/builds";
+import { checkBuild, checkOptions } from "../../api/builds";
 import { createOrder } from "../../api/orders";
 import { useAuth } from "../../context/AuthContext";
 import ProductImage from "../../components/ProductImage";
@@ -21,6 +21,13 @@ const SLOTS = [
 
 const EMPTY_BUILD = Object.fromEntries(SLOTS.map((s) => [s.key, null]));
 
+// Si shfaqet përputhshmëria e çdo produkti te lista
+const FIT = {
+  Compatible: { tone: "ok", label: "Shkon", order: 0 },
+  Warning: { tone: "warn", label: "Shkon, me paralajmërim", order: 1 },
+  Incompatible: { tone: "bad", label: "S'shkon", order: 2 },
+};
+
 export default function Builder() {
   const { user } = useAuth();
   const navigate = useNavigate();
@@ -32,6 +39,7 @@ export default function Builder() {
   const [error, setError] = useState("");
   const [ordering, setOrdering] = useState(false);
   const [orderError, setOrderError] = useState("");
+  const [fits, setFits] = useState({});
 
   useEffect(() => {
     getProducts()
@@ -51,6 +59,28 @@ export default function Builder() {
     };
   }, [build]);
 
+  const activeCategory = SLOTS.find((s) => s.key === activeKey).category;
+  const hasOtherParts = SLOTS.some((s) => s.key !== activeKey && build[s.key] != null);
+
+  // Sa herë ndryshon build-i ose kategoria e hapur: pyet serverin cilat produkte përputhen
+  useEffect(() => {
+    if (!hasOtherParts) {
+      setFits({});
+      return;
+    }
+    let ignore = false;
+    checkOptions(build, activeCategory)
+      .then((data) => {
+        if (!ignore) setFits(Object.fromEntries(data.map((o) => [o.productId, o])));
+      })
+      .catch(() => {
+        if (!ignore) setFits({});
+      });
+    return () => {
+      ignore = true;
+    };
+  }, [build, activeCategory, hasOtherParts]);
+
   const byCategory = useMemo(() => {
     const groups = {};
     for (const p of products) (groups[p.category] ??= []).push(p);
@@ -58,7 +88,11 @@ export default function Builder() {
   }, [products]);
 
   const activeSlot = SLOTS.find((s) => s.key === activeKey);
-  const options = byCategory[activeSlot.category] ?? [];
+  const fitOf = (product) => FIT[fits[product.id]?.status];
+  // Ato që shkojnë dalin të parat, pastaj me paralajmërim, në fund ato që s'shkojnë
+  const options = [...(byCategory[activeSlot.category] ?? [])].sort(
+    (a, b) => (fitOf(a)?.order ?? 0) - (fitOf(b)?.order ?? 0)
+  );
   const chosenCount = SLOTS.filter((s) => build[s.key] != null).length;
   const productById = (id) => products.find((p) => p.id === id);
 
@@ -224,15 +258,22 @@ export default function Builder() {
               const selected = build[activeKey] === p.id;
               const stock = stockState(p.stock);
               const tags = specTags(p);
+              const fit = fitOf(p);
+              const reasons = fits[p.id]?.reasons ?? [];
               return (
                 <button
                   key={p.id}
-                  className={`pick-card ${selected ? "selected" : ""}`}
+                  className={`pick-card ${selected ? "selected" : ""} ${fit ? `fit-${fit.tone}` : ""}`}
                   aria-pressed={selected}
                   disabled={p.stock <= 0 && !selected}
                   onClick={() => selectProduct(activeSlot, p)}
                 >
                   <ProductImage key={p.imageUrl} product={p} />
+                  {fit && (
+                    <span className={`pick-fit ${fit.tone}`} title={reasons.join(" ")}>
+                      {fit.label}
+                    </span>
+                  )}
                   <span className="pick-brand">{p.brand}</span>
                   <span className="pick-name">{p.name}</span>
                   {tags.length > 0 && (
@@ -241,6 +282,9 @@ export default function Builder() {
                         <span key={t}>{t}</span>
                       ))}
                     </span>
+                  )}
+                  {fit && fit.tone !== "ok" && reasons.length > 0 && (
+                    <span className={`pick-fit-reason ${fit.tone}`}>{reasons[0]}</span>
                   )}
                   <span className="pick-foot">
                     <span className="pick-price num">{formatPrice(p.price)}</span>
